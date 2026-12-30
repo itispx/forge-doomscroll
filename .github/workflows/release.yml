@@ -4,7 +4,7 @@ name: Release
 on:
   push:
     branches: [master]
-    paths: [extension.json]
+  workflow_dispatch:
 
 permissions:
   contents: write
