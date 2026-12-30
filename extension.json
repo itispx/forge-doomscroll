@@ -1,0 +1,61 @@
+{
+  "id": "doomscroll",
+  "name": "Doomscroll",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "author": "itispx",
+  "description": "TikTok, YouTube Shorts, Instagram Reels, X and Reddit beside your threads.",
+  "repository": "itispx/forge-doomscroll",
+  "license": "MIT",
+  "permissions": ["websites"],
+  "contributions": {
+    "websiteTab": {
+      "id": "feed",
+      "title": "Doomscroll",
+      "icon": "icons/tab.svg",
+      "loginHosts": ["google.com", "facebook.com", "apple.com"],
+      "sites": [
+        {
+          "id": "tiktok",
+          "name": "TikTok",
+          "address": "https://www.tiktok.com/foryou",
+          "hosts": ["tiktok.com"],
+          "icon": "icons/tiktok.svg",
+          "video": true
+        },
+        {
+          "id": "shorts",
+          "name": "Shorts",
+          "address": "https://www.youtube.com/shorts",
+          "hosts": ["youtube.com"],
+          "sessionHosts": ["google.com"],
+          "icon": "icons/shorts.svg",
+          "video": true
+        },
+        {
+          "id": "reels",
+          "name": "Reels",
+          "address": "https://www.instagram.com/reels/",
+          "hosts": ["instagram.com"],
+          "sessionHosts": ["facebook.com"],
+          "icon": "icons/reels.svg",
+          "video": true
+        },
+        {
+          "id": "x",
+          "name": "X",
+          "address": "https://x.com/home",
+          "hosts": ["x.com", "twitter.com"],
+          "icon": "icons/x.svg"
+        },
+        {
+          "id": "reddit",
+          "name": "Reddit",
+          "address": "https://www.reddit.com/",
+          "hosts": ["reddit.com"],
+          "icon": "icons/reddit.svg"
+        }
+      ]
+    }
+  }
+}

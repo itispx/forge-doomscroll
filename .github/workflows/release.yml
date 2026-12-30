@@ -1,0 +1,28 @@
+# A new version in extension.json becomes a release, with the two files Forge downloads.
+name: Release
+
+on:
+  push:
+    branches: [master]
+    paths: [extension.json]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -er .version extension.json)
+          if gh release view "$version" > /dev/null 2>&1; then
+            echo "$version is already released"
+            exit 0
+          fi
+          zip -q -X -D -r "$RUNNER_TEMP/extension.zip" . -x '.*' '*/.*'
+          unzip -l "$RUNNER_TEMP/extension.zip"
+          gh release create "$version" "$RUNNER_TEMP/extension.zip" extension.json \
+            --target "$GITHUB_SHA" --title "$version" --notes "Doomscroll $version for Navena Forge."
