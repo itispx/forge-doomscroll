@@ -15,8 +15,7 @@ zip" in Settings > Extensions > Installed and allow its permission.
 
 ## Use it
 
-Open the right panel, click "+" and pick Doomscroll. You
-log in on each site's own page.
+Open the right panel, click "+" and pick Doomscroll. You log in on each site's own page.
 
 ## Your logins
 

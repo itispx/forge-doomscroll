@@ -22,7 +22,7 @@ jobs:
             echo "$version is already released"
             exit 0
           fi
-          zip -q -X -D -r "$RUNNER_TEMP/extension.zip" . -x '.*' '*/.*'
+          git ls-files | grep -v '^\.' | zip -q -X "$RUNNER_TEMP/extension.zip" -@
           unzip -l "$RUNNER_TEMP/extension.zip"
           gh release create "$version" "$RUNNER_TEMP/extension.zip" extension.json \
             --target "$GITHUB_SHA" --title "$version" --notes "Doomscroll $version for Navena Forge."
